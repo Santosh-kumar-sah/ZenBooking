@@ -197,10 +197,10 @@ const SlotsPage = () => {
       <Card className="p-5 sm:p-6">
         <div className="mb-4">
           <h2 className="font-editorial text-lg font-bold text-atelier-900 dark:text-white">
-            Studio Blackout Dates & Holidays
+            Blackout Dates & Holidays
           </h2>
           <p className="mt-1 text-xs text-atelier-500">
-            Block specific dates for studio maintenance, vacations, or holidays. Clients cannot book on blocked dates.
+            Block specific dates for vacations or holidays. Customers cannot book on blocked dates.
           </p>
         </div>
 
@@ -215,7 +215,7 @@ const SlotsPage = () => {
             label="Reason (optional)"
             value={holidayReason}
             onChange={(e) => setHolidayReason(e.target.value)}
-            placeholder="Studio cleaning, holiday, etc."
+            placeholder="Vacation, holiday, etc."
           />
           <div>
             <Button
@@ -244,7 +244,7 @@ const SlotsPage = () => {
                     {formatDate(holiday.date)}
                   </span>
                   <span className="ml-2 text-atelier-500">
-                    — {holiday.reason || 'Studio closed'}
+                    — {holiday.reason || 'Closed'}
                   </span>
                 </div>
                 <Button

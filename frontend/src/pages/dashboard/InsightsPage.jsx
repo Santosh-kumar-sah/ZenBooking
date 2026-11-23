@@ -77,9 +77,9 @@ const InsightsPage = () => {
     onSuccess: (response) => {
       const text = response?.data || response;
       setInsightsText(String(text || ''));
-      toast.success('Executive intelligence updated');
+      toast.success('Business insights updated');
     },
-    onError: () => toast.error('Could not synthesize studio insights. Please try again.')
+    onError: () => toast.error('Could not load business insights. Please try again.')
   });
 
   const insightLines = useMemo(() => {
@@ -90,10 +90,10 @@ const InsightsPage = () => {
   }, [insightsText]);
 
   const statCards = [
-    { label: 'Total Volume', value: analytics.totalBookings, note: 'All-time appointments', icon: BarChart2 },
+    { label: 'Total Appointments', value: analytics.totalBookings, note: 'All-time appointments', icon: BarChart2 },
     { label: 'Peak Booking Day', value: analytics.busiestDay, note: 'Highest customer demand', icon: Calendar },
-    { label: 'Busiest Arrival Hour', value: `${analytics.busiestHour}:00`, note: 'Peak studio traffic', icon: Clock },
-    { label: 'Cancellation Ratio', value: `${analytics.cancellationRate.toFixed(1)}%`, note: 'Retention benchmark', icon: TrendingUp }
+    { label: 'Busiest Arrival Hour', value: `${analytics.busiestHour}:00`, note: 'Peak customer appointments', icon: Clock },
+    { label: 'Cancellation Rate', value: `${analytics.cancellationRate.toFixed(1)}%`, note: 'Last 90 days ratio', icon: TrendingUp }
   ];
 
   return (
@@ -103,10 +103,10 @@ const InsightsPage = () => {
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-atelier-500">Business Analytics</span>
           <h1 className="font-editorial text-2xl font-bold text-atelier-900 dark:text-white">
-            Studio Intelligence & Booking Trends
+            Business Insights & Booking Trends
           </h1>
           <p className="mt-1 text-xs text-atelier-500">
-            Synthesized pattern recognition to help you optimize studio capacity and client retention.
+            Helpful data and trends to understand your busiest hours and customer bookings.
           </p>
         </div>
 
@@ -117,7 +117,7 @@ const InsightsPage = () => {
           className="gap-2 text-xs font-semibold self-start sm:self-auto"
         >
           {insightsText ? <RefreshCw className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5" />}
-          {insightsText ? 'Refresh Analysis' : 'Synthesize Insights'}
+          {insightsText ? 'Refresh Analysis' : 'Generate Insights'}
         </Button>
       </div>
 
@@ -148,20 +148,20 @@ const InsightsPage = () => {
             })}
       </section>
 
-      {/* Executive Intelligence Synthesis Box */}
+      {/* AI Business Insights Box */}
       <Card className="p-6">
         <div className="mb-4">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
-            Executive Synthesis
+            AI Business Insights
           </span>
           <h2 className="font-editorial text-lg font-bold text-atelier-900 dark:text-white">
-            Studio Trends & Operational Recommendations
+            Booking Trends & Recommendations
           </h2>
         </div>
 
         {insightsMutation.isPending ? (
           <div className="rounded-xl border border-atelier-200 bg-atelier-50/70 p-6 text-center text-xs text-atelier-600 dark:border-atelier-800 dark:bg-atelier-850 dark:text-atelier-400">
-            Synthesizing appointment records from the past 90 days...
+            Analyzing appointment records from the past 90 days...
           </div>
         ) : insightLines.length > 0 ? (
           <div className="space-y-3">
@@ -179,7 +179,7 @@ const InsightsPage = () => {
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-atelier-200 p-8 text-center text-xs text-atelier-500 dark:border-atelier-800">
-            Click <strong>"Synthesize Insights"</strong> above to generate tailored business recommendations from your live booking history.
+            Click <strong>"Generate Insights"</strong> above to see helpful recommendations based on your booking history.
           </div>
         )}
       </Card>
@@ -190,7 +190,7 @@ const InsightsPage = () => {
           <div className="mb-4">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-atelier-500">Volume</span>
             <h3 className="font-editorial text-lg font-bold text-atelier-900 dark:text-white">
-              14-Day Booking Trajectory
+              14-Day Booking Trends
             </h3>
           </div>
           <div className="h-64">
@@ -202,7 +202,7 @@ const InsightsPage = () => {
           <div className="mb-4">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-atelier-500">Hourly Distribution</span>
             <h3 className="font-editorial text-lg font-bold text-atelier-900 dark:text-white">
-              Busiest Studio Hours
+              Peak Booking Hours
             </h3>
           </div>
           <div className="h-64">

@@ -9,7 +9,7 @@ const items = [
   { to: routes.dashboardHome, label: 'Overview', icon: LayoutDashboard },
   { to: routes.bookings, label: 'Appointments', icon: Calendar },
   { to: routes.slots, label: 'Schedule & Slots', icon: Clock },
-  { to: routes.insights, label: 'Studio Intelligence', icon: Sparkles },
+  { to: routes.insights, label: 'Business Insights', icon: Sparkles },
   { to: routes.settings, label: 'Settings', icon: Settings }
 ];
 
@@ -19,7 +19,7 @@ const Sidebar = ({ isCollapsed = false, onToggle, className = '' }) => {
   const logout = useAuthStore((state) => state.logout);
 
   const confirmLogout = () => {
-    if (window.confirm('Sign out of your studio dashboard?')) {
+    if (window.confirm('Sign out of your dashboard?')) {
       logout();
       navigate(routes.login);
     }
@@ -45,7 +45,7 @@ const Sidebar = ({ isCollapsed = false, onToggle, className = '' }) => {
                 BookAI
               </p>
               <p className="text-[11px] text-atelier-500 dark:text-atelier-400 truncate">
-                {owner?.businessName || 'Studio Management'}
+                {owner?.businessName || 'Business Dashboard'}
               </p>
             </div>
           )}
@@ -117,7 +117,7 @@ const Sidebar = ({ isCollapsed = false, onToggle, className = '' }) => {
         <div className={cn('flex items-center justify-between px-2', isCollapsed && 'justify-center')}>
           {!isCollapsed && (
             <div className="min-w-0 pr-2">
-              <p className="text-xs font-semibold text-atelier-900 dark:text-white truncate">{owner?.name || 'Studio Owner'}</p>
+              <p className="text-xs font-semibold text-atelier-900 dark:text-white truncate">{owner?.name || 'Business Owner'}</p>
               <p className="text-[10px] text-atelier-500 truncate">{owner?.email}</p>
             </div>
           )}

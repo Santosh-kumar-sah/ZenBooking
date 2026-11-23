@@ -4,7 +4,7 @@ import { sendPublicChatMessage } from '../api/public.api.js';
 const welcomeMessage = {
   id: 'welcome',
   role: 'assistant',
-  content: `Welcome! I am your studio concierge. You can ask about our availability or simply tell me when you'd like to book (e.g., "I'd like an appointment this Friday afternoon").`,
+  content: `Welcome! I am your AI booking assistant. You can ask about available times or simply tell me when you'd like to book (e.g., "I'd like an appointment this Friday afternoon").`,
   timestamp: new Date().toISOString()
 };
 

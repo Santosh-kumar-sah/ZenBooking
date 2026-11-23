@@ -49,13 +49,13 @@ const ContactPage = () => {
         <section className="py-16 text-center border-b border-atelier-200/80 dark:border-atelier-850">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 space-y-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
-              Studio Support
+              Help & Support
             </span>
             <h1 className="font-editorial text-4xl sm:text-5xl font-bold tracking-tight text-atelier-900 dark:text-white">
               Get in Touch
             </h1>
             <p className="text-sm text-atelier-600 dark:text-atelier-400 leading-relaxed">
-              Have questions about setting up your studio, scheduling workflows, or integrations? We're here to assist.
+              Have questions about setting up your business, schedules, or appointments? We're here to help.
             </p>
           </div>
         </section>
@@ -72,7 +72,7 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <h3 className="font-editorial text-base font-bold text-atelier-900 dark:text-white">Email Us</h3>
-                    <p className="text-xs text-atelier-600 dark:text-atelier-300 mt-0.5">support@bookai.studio</p>
+                    <p className="text-xs text-atelier-600 dark:text-atelier-300 mt-0.5">support@zenbooking.app</p>
                     <p className="text-[11px] text-atelier-400 mt-1">Direct support within 24 hours</p>
                   </div>
                 </div>
@@ -84,7 +84,7 @@ const ContactPage = () => {
                     <MessageCircle className="h-4 w-4 text-primary-500" />
                   </div>
                   <div>
-                    <h3 className="font-editorial text-base font-bold text-atelier-900 dark:text-white">Studio Concierge</h3>
+                    <h3 className="font-editorial text-base font-bold text-atelier-900 dark:text-white">AI Booking Assistant</h3>
                     <p className="text-xs text-atelier-600 dark:text-atelier-300 mt-0.5">Available on all live public booking pages</p>
                     <p className="text-[11px] text-atelier-400 mt-1">Real-time availability answers</p>
                   </div>

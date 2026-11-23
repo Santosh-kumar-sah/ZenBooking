@@ -103,7 +103,7 @@ const PublicBookingPage = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-atelier-50 px-4 text-center dark:bg-atelier-950">
         <Card className="max-w-md p-8">
-          <h2 className="font-editorial text-2xl font-bold text-atelier-900 dark:text-white">Studio Not Found</h2>
+          <h2 className="font-editorial text-2xl font-bold text-atelier-900 dark:text-white">Business Not Found</h2>
           <p className="mt-2 text-sm text-atelier-600 dark:text-atelier-400">
             This booking link may be expired or invalid. Please check the URL and try again.
           </p>
@@ -145,7 +145,7 @@ const PublicBookingPage = () => {
   return (
     <PublicLayout>
       <div className="min-h-screen bg-atelier-50 text-atelier-900 dark:bg-atelier-950 dark:text-atelier-100">
-        {/* Top Minimal Studio Navigation */}
+        {/* Top Minimal Navigation */}
         <header className="sticky top-0 z-30 border-b border-atelier-200/80 bg-white/90 backdrop-blur-md dark:border-atelier-800 dark:bg-atelier-900/90">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
             <Link to={routes.landing} className="flex items-center gap-2.5">
@@ -158,24 +158,24 @@ const PublicBookingPage = () => {
             </Link>
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-200 bg-accent-50 px-2.5 py-1 text-[11px] font-medium text-accent-700 dark:border-accent-800 dark:bg-accent-950/40 dark:text-accent-300">
-                <ShieldCheck className="h-3 w-3" /> Verified Studio
+                <ShieldCheck className="h-3 w-3" /> Verified Business
               </span>
             </div>
           </div>
         </header>
 
-        {/* Studio Hero Profile Banner */}
+        {/* Business Hero Profile Banner */}
         <section className="border-b border-atelier-200/80 bg-atelier-100/50 py-10 dark:border-atelier-850 dark:bg-atelier-900/30">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="space-y-3">
               <div className="inline-block text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
-                {business.businessType || 'Boutique Atelier'}
+                {business.businessType || 'Salon & Service Business'}
               </div>
               <h1 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-atelier-900 dark:text-white">
                 {business.businessName}
               </h1>
               <p className="max-w-2xl text-sm leading-relaxed text-atelier-600 dark:text-atelier-300">
-                {business.businessDescription || 'Schedule your upcoming appointment in a few effortless steps.'}
+                {business.businessDescription || 'Book your appointment online in a few simple steps.'}
               </p>
             </div>
           </div>
@@ -288,10 +288,10 @@ const PublicBookingPage = () => {
                 <Card className="p-6">
                   <div className="mb-6">
                     <h2 className="font-editorial text-2xl font-bold text-atelier-900 dark:text-white">
-                      Guest Information
+                      Your Contact Information
                     </h2>
                     <p className="mt-1 text-xs text-atelier-500 dark:text-atelier-400">
-                      Provide your contact details so the studio can confirm your appointment.
+                      Provide your contact details so we can confirm your appointment.
                     </p>
                   </div>
 

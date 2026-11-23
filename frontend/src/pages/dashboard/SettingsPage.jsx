@@ -85,9 +85,9 @@ const SettingsPage = () => {
       const updated = response?.data || response;
       updateOwnerLocal(updated || {});
       setBusinessValue('businessDescription', updated?.businessDescription || '');
-      toast.success('Studio information updated');
+      toast.success('Business information updated');
     },
-    onError: () => toast.error('Failed to save studio details')
+    onError: () => toast.error('Failed to save business details')
   });
 
   const passwordMutation = useMutation({
@@ -101,7 +101,7 @@ const SettingsPage = () => {
 
   const regenerateBioMutation = useMutation({
     mutationFn: () => sendChatMessage({
-      message: `Write a compelling, sophisticated 2-sentence studio description for ${owner?.businessName || 'my studio'}, specializing in ${owner?.businessType || 'hair and wellness'}. Return ONLY the 2 sentences in a warm, welcoming tone.`,
+      message: `Write a warm, welcoming 2-sentence business description for ${owner?.businessName || 'my salon'}, specializing in ${owner?.businessType || 'services'}. Return ONLY the 2 sentences in a friendly, professional tone.`,
       ownerId: owner?._id,
       role: 'owner',
       conversationHistory: []
@@ -110,7 +110,7 @@ const SettingsPage = () => {
       const reply = response?.data?.reply || response?.reply || '';
       setBusinessValue('businessDescription', reply);
       businessMutation.mutate({ ...owner, businessDescription: reply });
-      toast.success('Studio description regenerated');
+      toast.success('Business description updated');
     },
     onError: () => toast.error('Could not generate description. Try again.')
   });
@@ -130,10 +130,10 @@ const SettingsPage = () => {
       <div>
         <span className="text-xs font-semibold uppercase tracking-wider text-atelier-500">Preferences</span>
         <h1 className="font-editorial text-2xl font-bold text-atelier-900 dark:text-white">
-          Studio Settings & Profile
+          Settings & Profile
         </h1>
         <p className="mt-1 text-xs text-atelier-500">
-          Manage your personal account, studio bio, public booking link, and password security.
+          Manage your account details, business bio, public booking link, and password security.
         </p>
       </div>
 
@@ -162,29 +162,29 @@ const SettingsPage = () => {
         </div>
       </Card>
 
-      {/* Studio Profile Details */}
+      {/* Business Profile Details */}
       <Card className="p-6">
         <div className="mb-5 border-b border-atelier-100 pb-4 dark:border-atelier-800">
           <h2 className="font-editorial text-lg font-bold text-atelier-900 dark:text-white">
-            Studio Information
+            Business Information
           </h2>
           <p className="text-xs text-atelier-500">
-            This information is shown to your clients on your public booking page.
+            This information is shown to your customers on your public booking page.
           </p>
         </div>
 
         <form className="space-y-4" onSubmit={handleBusinessSubmit((values) => businessMutation.mutate(values))}>
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
-              label="Business / Studio Name"
-              placeholder="Atelier Lumière"
+              label="Business Name"
+              placeholder="Zen Hair & Beauty"
               leftIcon={<Store className="h-4 w-4" />}
               {...registerBusiness('businessName')}
             />
 
             <div>
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-atelier-600 dark:text-atelier-400">
-                Studio Category
+                Business Category
               </label>
               <select
                 {...registerBusiness('businessType')}
@@ -200,7 +200,7 @@ const SettingsPage = () => {
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <label className="block text-xs font-semibold uppercase tracking-wider text-atelier-600 dark:text-atelier-400">
-                Studio Description / Bio
+                Business Description / Bio
               </label>
               <Button
                 type="button"
@@ -210,13 +210,13 @@ const SettingsPage = () => {
                 loading={regenerateBioMutation.isPending}
                 onClick={() => regenerateBioMutation.mutate()}
               >
-                <Sparkles className="h-3.5 w-3.5" /> Enhance with Studio Concierge
+                <Sparkles className="h-3.5 w-3.5" /> Enhance with AI Assistant
               </Button>
             </div>
             <textarea
               rows={3}
               {...registerBusiness('businessDescription')}
-              placeholder="Describe your studio's services, atmosphere, and specialties..."
+              placeholder="Describe your services, atmosphere, and specialties..."
               className="w-full rounded-xl border border-atelier-200 bg-white p-3 text-xs text-atelier-900 focus:border-primary-500 focus:outline-none dark:border-atelier-700 dark:bg-atelier-800 dark:text-white leading-relaxed"
             />
           </div>
@@ -228,7 +228,7 @@ const SettingsPage = () => {
               loading={businessMutation.isPending}
               className="text-xs font-semibold"
             >
-              Save Studio Information
+              Save Business Information
             </Button>
           </div>
         </form>
@@ -262,7 +262,7 @@ const SettingsPage = () => {
 
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-atelier-600 dark:text-atelier-400">
-              Studio Operating Timezone
+              Timezone
             </label>
             <select
               {...registerProfile('timezone')}
@@ -281,7 +281,7 @@ const SettingsPage = () => {
               loading={profileMutation.isPending}
               className="text-xs font-semibold"
             >
-              Save Owner Profile
+              Save Profile
             </Button>
           </div>
         </form>
@@ -294,7 +294,7 @@ const SettingsPage = () => {
             Security & Credentials
           </h2>
           <p className="text-xs text-atelier-500">
-            Update your studio access password.
+            Update your account password.
           </p>
         </div>
 

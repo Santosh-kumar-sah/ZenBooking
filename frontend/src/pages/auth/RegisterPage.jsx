@@ -16,7 +16,7 @@ const schema = z.object({
   name: z.string().min(1, 'Your name is required'),
   email: z.string().email('Please enter a valid email address'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
-  businessName: z.string().min(1, 'Studio name is required'),
+  businessName: z.string().min(1, 'Business name is required'),
   businessType: z.string().min(1, 'Please select a business type')
 });
 
@@ -51,11 +51,11 @@ const RegisterPage = () => {
         setAuth({ token, refreshToken: null, owner: null });
       }
 
-      toast.success('Studio account created successfully!');
+      toast.success('Account created successfully!');
       navigate(ROUTES.DASHBOARD_HOME);
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || 'Failed to create studio account');
+      toast.error(error?.response?.data?.message || 'Failed to create account');
     }
   });
 
@@ -70,10 +70,10 @@ const RegisterPage = () => {
             B
           </Link>
           <h1 className="font-editorial text-2xl font-bold tracking-tight text-atelier-900 dark:text-white">
-            Create Your Studio
+            Create Your Account
           </h1>
           <p className="text-xs text-atelier-500 dark:text-atelier-400">
-            Set up your professional booking page in under two minutes.
+            Set up your online booking page in under two minutes.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ const RegisterPage = () => {
 
             <Input
               label="Business Name"
-              placeholder="Atelier Lumière"
+              placeholder="Zen Hair & Beauty"
               leftIcon={<Store className="h-4 w-4" />}
               {...register('businessName')}
               error={errors.businessName?.message}
@@ -98,7 +98,7 @@ const RegisterPage = () => {
 
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-atelier-600 dark:text-atelier-400">
-              Studio Category
+              Business Category
             </label>
             <select
               {...register('businessType')}
@@ -118,7 +118,7 @@ const RegisterPage = () => {
           <Input
             label="Email Address"
             type="email"
-            placeholder="owner@yourstudio.com"
+            placeholder="owner@example.com"
             leftIcon={<Mail className="h-4 w-4" />}
             {...register('email')}
             error={errors.email?.message}
@@ -150,7 +150,7 @@ const RegisterPage = () => {
               className="w-full h-11 text-sm font-semibold"
               loading={registerMutation.isPending}
             >
-              Launch Studio Booking Page
+              Create Booking Page
             </Button>
           </div>
         </form>

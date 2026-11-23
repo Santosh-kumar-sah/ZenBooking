@@ -102,7 +102,7 @@ const BookingsPage = () => {
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-atelier-500">Client Management</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-atelier-500">Customer Appointments</span>
           <h1 className="font-editorial text-2xl font-bold text-atelier-900 dark:text-white">
             Appointments & Reservations
           </h1>
@@ -142,7 +142,7 @@ const BookingsPage = () => {
             <input
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search guest name..."
+              placeholder="Search customer name..."
               className="w-full rounded-xl border border-atelier-200 bg-atelier-50 py-2 pl-9 pr-4 text-xs text-atelier-900 placeholder-atelier-400 focus:border-primary-500 focus:bg-white focus:outline-none dark:border-atelier-700 dark:bg-atelier-800 dark:text-white"
             />
           </div>
@@ -171,7 +171,7 @@ const BookingsPage = () => {
               No Appointments Found
             </h3>
             <p className="mt-1 text-xs text-atelier-500">
-              {searchTerm ? 'Try a different search term or tab.' : 'Appointments booked by clients will appear here.'}
+              {searchTerm ? 'Try a different search term or tab.' : 'Appointments booked by customers will appear here.'}
             </p>
           </Card>
         )}

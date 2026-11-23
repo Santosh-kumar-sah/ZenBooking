@@ -91,24 +91,24 @@ const DashboardHome = () => {
   const copyLink = async () => {
     await navigator.clipboard.writeText(bookingLink);
     setCopied(true);
-    toast.success('Studio booking link copied to clipboard');
+    toast.success('Booking link copied to clipboard');
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <div className="space-y-6">
-      {/* Shareable Studio Booking Link Card */}
+      {/* Shareable Booking Link Card */}
       <Card className="overflow-hidden border border-atelier-200 bg-white p-5 shadow-tactile dark:border-atelier-800 dark:bg-atelier-900">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
-              Shareable Studio Link
+              Shareable Booking Link
             </span>
             <h2 className="font-editorial text-lg font-bold text-atelier-900 dark:text-white">
               Your Public Booking Page is Live
             </h2>
             <p className="text-xs text-atelier-500">
-              Share this link in your Instagram bio, Google Business profile, or text it directly to guests.
+              Share this link in your Instagram bio, Google Business profile, or text it directly to clients.
             </p>
           </div>
 

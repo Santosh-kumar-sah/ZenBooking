@@ -53,7 +53,7 @@ const ChatBubble = ({ message, isTyping = false }) => {
                 <Clock className="h-3 w-3 text-primary-500" />
                 <span>{formatTime(booking.startTime)} – {formatTime(booking.endTime)}</span>
               </div>
-              <p className="pt-1 font-medium text-atelier-900 dark:text-atelier-100">Guest: {booking.customerName}</p>
+              <p className="pt-1 font-medium text-atelier-900 dark:text-atelier-100">Customer: {booking.customerName}</p>
             </div>
           </div>
         )}

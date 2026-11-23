@@ -8,10 +8,10 @@ import { useAuthStore } from '../../store/authStore.js';
 import ThemeToggle from './ThemeToggle.jsx';
 
 const routeTitles = {
-  '/dashboard/home': 'Studio Overview',
+  '/dashboard/home': 'Overview',
   '/dashboard/bookings': 'Appointments',
   '/dashboard/slots': 'Schedule & Slots',
-  '/dashboard/insights': 'Studio Intelligence',
+  '/dashboard/insights': 'Business Insights',
   '/dashboard/settings': 'Settings & Profile'
 };
 
@@ -22,7 +22,7 @@ const Topbar = ({ onMenuToggle }) => {
   const logout = useAuthStore((state) => state.logout);
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-  const title = routeTitles[location.pathname] || 'Studio Overview';
+  const title = routeTitles[location.pathname] || 'Overview';
 
   const confirmLogout = () => {
     if (window.confirm('Sign out of your account?')) {

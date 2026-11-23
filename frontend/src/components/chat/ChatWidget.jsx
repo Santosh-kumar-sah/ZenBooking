@@ -52,7 +52,7 @@ const ChatWidget = ({ ownerId }) => {
         type="button"
         onClick={() => setOpen((value) => !value)}
         className="fixed bottom-6 right-6 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-atelier-900 text-white shadow-card hover:bg-atelier-800 hover:scale-105 active:scale-95 transition-all duration-200 dark:bg-white dark:text-atelier-900"
-        aria-label="Open Studio Concierge"
+        aria-label="Open AI Booking Assistant"
       >
         <MessageSquare className="h-5 w-5" />
         {unread > 0 ? (
@@ -72,14 +72,14 @@ const ChatWidget = ({ ownerId }) => {
             className="fixed bottom-22 right-6 z-40 w-[min(92vw,400px)]"
           >
             <Card className="overflow-hidden border border-atelier-200 bg-white p-0 shadow-card-hover dark:border-atelier-800 dark:bg-atelier-900">
-              {/* Concierge Header */}
+              {/* Chat Header */}
               <div className="flex items-center justify-between border-b border-atelier-200 bg-atelier-50/70 px-4 py-3.5 dark:border-atelier-800 dark:bg-atelier-850">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-50 text-primary-600 dark:bg-primary-950/60 dark:text-primary-300">
                     <Sparkles className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-atelier-900 dark:text-atelier-100">Studio Concierge</h4>
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-atelier-900 dark:text-atelier-100">AI Booking Assistant</h4>
                     <p className="text-[11px] text-atelier-500 dark:text-atelier-400">Available to help you book</p>
                   </div>
                 </div>
@@ -88,7 +88,7 @@ const ChatWidget = ({ ownerId }) => {
                   size="sm"
                   className="h-8 w-8 p-0 rounded-full text-atelier-500 hover:bg-atelier-200/50 dark:hover:bg-atelier-700"
                   onClick={() => setOpen(false)}
-                  aria-label="Close concierge"
+                  aria-label="Close booking assistant"
                 >
                   <X className="h-4 w-4" />
                 </Button>

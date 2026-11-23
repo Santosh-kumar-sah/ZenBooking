@@ -21,12 +21,12 @@ import { routes } from '../constants/routes.js';
 const features = [
   {
     title: 'Zero Client Accounts',
-    desc: 'Guests book in under 30 seconds by simply providing their name and contact. No forgotten passwords or registration friction.',
+    desc: 'Customers book in under 30 seconds by simply providing their name and contact. No forgotten passwords or registration hassle.',
     icon: Users
   },
   {
-    title: 'Studio Concierge',
-    desc: 'An intelligent booking concierge understands natural language requests like "Saturday at 3 PM" and secures the appointment conversationally.',
+    title: 'AI Booking Assistant',
+    desc: 'An intelligent AI assistant understands natural requests like "Saturday at 3 PM" and books the appointment in seconds.',
     icon: Sparkles
   },
   {
@@ -35,18 +35,18 @@ const features = [
     icon: Bell
   },
   {
-    title: 'Weekly Schedule & Blackouts',
-    desc: 'Tailor working hours per day of the week, specify appointment durations, and easily block holidays and studio maintenance.',
+    title: 'Weekly Schedule & Holidays',
+    desc: 'Tailor working hours per day of the week, specify appointment durations, and easily block holidays and days off.',
     icon: Clock
   },
   {
-    title: 'Executive Intelligence',
-    desc: 'Actionable weekly insights detailing your busiest times, peak appointment days, and booking momentum without confusing graphs.',
+    title: 'Business Insights',
+    desc: 'Actionable weekly insights detailing your busiest times, peak appointment days, and booking totals at a glance.',
     icon: Compass
   },
   {
     title: 'Mobile-Optimized Experience',
-    desc: 'Engineered for smooth thumb navigation on all modern smartphones, tablets, and desktop browsers.',
+    desc: 'Engineered for smooth navigation on all modern smartphones, tablets, and desktop browsers.',
     icon: Smartphone
   }
 ];
@@ -123,21 +123,21 @@ const LandingPage = () => {
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-2 rounded-full border border-atelier-300 bg-white/70 px-3.5 py-1 text-xs font-medium text-atelier-700 dark:border-atelier-700 dark:bg-atelier-900/60 dark:text-atelier-300 shadow-tactile">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent-600" />
-                  Appointment Management for Boutique Studios
+                  Appointment Booking for Salons & Service Businesses
                 </div>
 
                 <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-atelier-900 dark:text-white leading-[1.15]">
-                  Effortless appointment booking, crafted for real studios.
+                  Effortless appointment booking for salons and service businesses.
                 </h1>
 
                 <p className="max-w-xl text-base sm:text-lg leading-relaxed text-atelier-600 dark:text-atelier-300">
-                  Give your salon, barbershop, spa, or clinic a refined booking experience. Customers book directly without creating an account, while automated schedules and intelligent reminders handle the rest.
+                  Give your salon, barbershop, spa, or clinic a clean booking experience. Customers book directly without creating an account, while automated schedules and reminders handle the rest.
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center pt-2">
                   <Link to={routes.register}>
                     <Button size="lg" className="w-full sm:w-auto text-sm font-semibold gap-2 shadow-tactile">
-                      Start Your Studio Free <ArrowRight className="h-4 w-4" />
+                      Get Started Free <ArrowRight className="h-4 w-4" />
                     </Button>
                   </Link>
                   <a href="#how-it-works">
@@ -164,15 +164,15 @@ const LandingPage = () => {
                     {/* Header */}
                     <div className="border-b border-atelier-200 bg-atelier-100/70 p-5 dark:border-atelier-800 dark:bg-atelier-850">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-atelier-500">Live Studio Preview</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-atelier-500">Live Booking Preview</span>
                         <span className="inline-flex items-center gap-1 rounded-full bg-accent-50 px-2 py-0.5 text-[10px] font-semibold text-accent-700 border border-accent-200">
                           Open Today
                         </span>
                       </div>
                       <h3 className="mt-2 font-editorial text-2xl font-bold text-atelier-900 dark:text-white">
-                        Atelier Lumière
+                        Zen Hair & Beauty
                       </h3>
-                      <p className="text-xs text-atelier-500">Hair Design & Wellness · Soho, London</p>
+                      <p className="text-xs text-atelier-500">Hair Design & Wellness · Downtown</p>
                     </div>
 
                     {/* Interactive mock slots */}
@@ -233,7 +233,7 @@ const LandingPage = () => {
                       <div className="pt-1">
                         <Link to={routes.register} className="block">
                           <Button className="w-full text-xs font-semibold">
-                            Create Your Studio Like This
+                            Create Your Booking Page Like This
                           </Button>
                         </Link>
                       </div>
@@ -286,7 +286,7 @@ const LandingPage = () => {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center space-y-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
-                Frictionless Setup
+                Simple Setup
               </span>
               <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-atelier-900 dark:text-white">
                 Ready to take bookings in under 5 minutes.
@@ -302,13 +302,13 @@ const LandingPage = () => {
                 },
                 {
                   step: '02',
-                  title: 'Share Your Studio Link',
+                  title: 'Share Your Booking Link',
                   desc: 'Publish your personalized link across your Instagram bio, Google Maps, WhatsApp business profile, or website.'
                 },
                 {
                   step: '03',
-                  title: 'Clients Book Instantly',
-                  desc: 'Guests pick an available time in 30 seconds. Automatic email notifications confirm the appointment for both of you.'
+                  title: 'Customers Book Instantly',
+                  desc: 'Clients pick an available time in 30 seconds. Automatic email notifications confirm the appointment for both of you.'
                 }
               ].map((item) => (
                 <div key={item.step} className="rounded-2xl border border-atelier-200 bg-white p-7 shadow-tactile dark:border-atelier-800 dark:bg-atelier-900">
@@ -331,7 +331,7 @@ const LandingPage = () => {
         <section className="py-20 bg-atelier-100/70 dark:bg-atelier-900/60 border-t border-atelier-200/80 dark:border-atelier-850">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 space-y-5">
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-atelier-900 dark:text-white">
-              Give your studio the appointment system it deserves.
+              Give your business the appointment system it deserves.
             </h2>
             <p className="mx-auto max-w-lg text-sm text-atelier-600 dark:text-atelier-400">
               Join salons, barbershops, wellness clinics, and independent artists simplifying their bookings today.

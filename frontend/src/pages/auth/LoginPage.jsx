@@ -65,7 +65,7 @@ const LoginPage = () => {
             Welcome Back
           </h1>
           <p className="text-xs text-atelier-500 dark:text-atelier-400">
-            Sign in to access your studio appointments and schedule.
+            Sign in to access your appointments and schedule.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ const LoginPage = () => {
           <Input
             label="Email Address"
             type="email"
-            placeholder="owner@yourstudio.com"
+            placeholder="owner@example.com"
             leftIcon={<Mail className="h-4 w-4" />}
             {...register('email')}
             error={errors.email?.message}
@@ -105,7 +105,7 @@ const LoginPage = () => {
               className="w-full h-11 text-sm font-semibold"
               loading={loginMutation.isPending}
             >
-              Sign In to Studio
+              Sign In
             </Button>
           </div>
         </form>
@@ -113,7 +113,7 @@ const LoginPage = () => {
         <div className="mt-6 border-t border-atelier-100 pt-5 text-center text-xs text-atelier-500 dark:border-atelier-800">
           <span>New to BookAI? </span>
           <Link to={ROUTES.REGISTER} className="font-semibold text-primary-600 hover:underline dark:text-primary-400">
-            Create a studio account
+            Create a free account
           </Link>
         </div>
       </Card>

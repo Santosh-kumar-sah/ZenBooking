@@ -65,11 +65,11 @@ const BookingConfirmPage = () => {
             <div className="space-y-4 p-7 text-sm">
               <div className="grid grid-cols-2 gap-4 border-b border-atelier-100 pb-5 dark:border-atelier-800">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-atelier-500">Studio</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-atelier-500">Business</span>
                   <p className="mt-0.5 font-medium text-atelier-900 dark:text-atelier-100">{booking.businessName}</p>
                 </div>
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-atelier-500">Guest</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-atelier-500">Customer</span>
                   <p className="mt-0.5 font-medium text-atelier-900 dark:text-atelier-100">{booking.customerName}</p>
                 </div>
               </div>
@@ -95,7 +95,7 @@ const BookingConfirmPage = () => {
 
               {/* Instructions Box */}
               <div className="rounded-xl border border-atelier-200/80 bg-atelier-50/70 p-3.5 text-xs text-atelier-600 dark:border-atelier-800 dark:bg-atelier-850 dark:text-atelier-400">
-                <p className="font-semibold text-atelier-800 dark:text-atelier-200">Helpful Studio Note:</p>
+                <p className="font-semibold text-atelier-800 dark:text-atelier-200">Helpful Note:</p>
                 <p className="mt-1 leading-relaxed">
                   Please arrive 5 minutes before your scheduled appointment time. If you need to make any changes, you can do so directly from your confirmation message.
                 </p>

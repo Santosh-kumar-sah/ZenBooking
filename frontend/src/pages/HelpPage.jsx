@@ -9,8 +9,8 @@ import { routes } from '../constants/routes.js';
 const faqItems = [
   {
     category: 'Getting Started',
-    question: 'How do I create my studio account?',
-    answer: 'Click "Get Started Free" on the homepage, enter your name, email, password, studio name, and category. An initial studio description will be tailored for you, and your booking page goes live in seconds.'
+    question: 'How do I create my business account?',
+    answer: 'Click "Get Started Free" on the homepage, enter your name, email, password, business name, and category. An initial business description will be created for you, and your booking page goes live in seconds.'
   },
   {
     category: 'Getting Started',
@@ -23,29 +23,29 @@ const faqItems = [
     answer: 'No. Clients never need to create an account or remember passwords. They simply select an available date and time, provide their contact details, and receive an instant confirmation.'
   },
   {
-    category: 'Studio Schedule',
+    category: 'Working Hours & Schedule',
     question: 'How do I customize my working hours and appointment durations?',
     answer: 'Visit the "Schedule & Slots" page in your dashboard. You can enable or disable specific days of the week, define your opening and closing times, and set slot lengths ranging from 15 to 120 minutes.'
   },
   {
-    category: 'Studio Schedule',
-    question: 'How do I block off holidays or studio maintenance days?',
-    answer: 'On the "Schedule & Slots" page, scroll to "Studio Blackout Dates & Holidays". Select any calendar date and reason to prevent clients from booking on that day.'
+    category: 'Working Hours & Schedule',
+    question: 'How do I block off holidays or days off?',
+    answer: 'On the "Schedule & Slots" page, scroll to "Blackout Dates & Holidays". Select any calendar date and reason to prevent clients from booking on that day.'
   },
   {
-    category: 'Studio Schedule',
+    category: 'Working Hours & Schedule',
     question: 'Can I reschedule or cancel an appointment?',
     answer: 'Yes. On the Appointments page, click "Reschedule" to select a new date and available time, or click "Cancel" to remove the appointment.'
   },
   {
     category: 'Client Experience',
     question: 'Will clients receive an instant booking confirmation?',
-    answer: 'Yes. As soon as an appointment is confirmed, both you and your client receive an email confirmation containing the reservation details and studio notes.'
+    answer: 'Yes. As soon as an appointment is confirmed, both you and your client receive an email confirmation containing the reservation details and appointment notes.'
   },
   {
     category: 'Client Experience',
     question: 'How do automated reminders work?',
-    answer: 'BookAI automatically prepares personalized appointment reminders and delivers them ahead of the visit to ensure high attendance and low no-show rates.'
+    answer: 'ZenBooking automatically prepares personalized appointment reminders and delivers them ahead of the visit to ensure high attendance and low no-show rates.'
   },
   {
     category: 'Client Experience',
@@ -54,7 +54,7 @@ const faqItems = [
   }
 ];
 
-const categories = ['All', 'Getting Started', 'Studio Schedule', 'Client Experience'];
+const categories = ['All', 'Getting Started', 'Working Hours & Schedule', 'Client Experience'];
 
 const HelpPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -88,7 +88,7 @@ const HelpPage = () => {
               Frequently Asked Questions
             </h1>
             <p className="text-sm text-atelier-600 dark:text-atelier-400 leading-relaxed">
-              Find quick answers to common questions about setting up your studio, scheduling, and client management.
+              Find quick answers to common questions about setting up your business, scheduling, and customer appointments.
             </p>
 
             {/* Search Bar */}
@@ -176,12 +176,12 @@ const HelpPage = () => {
               Still have questions?
             </h3>
             <p className="text-xs text-atelier-600 dark:text-atelier-400">
-              Our studio support team is here to assist with any questions or custom configuration needs.
+              Our support team is here to assist with any questions or custom setup needs.
             </p>
             <div className="pt-1">
               <Link to="/contact">
                 <Button size="sm" className="text-xs font-semibold gap-1.5">
-                  Contact Studio Support <ArrowRight className="h-3.5 w-3.5" />
+                  Contact Support <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>
             </div>

@@ -6,15 +6,15 @@ import { routes } from '../../constants/routes.js';
 const productLinks = [
   { label: 'Features', href: '#features' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Studio Concierge', href: '#features' },
+  { label: 'AI Booking Assistant', href: '#features' },
   { label: 'Pricing', href: '#' }
 ];
 
 const businessLinks = [
-  { label: 'Create Studio Account', to: routes.register },
+  { label: 'Create Business Account', to: routes.register },
   { label: 'Owner Sign In', to: routes.login },
-  { label: 'Studio Dashboard', to: routes.dashboardHome },
-  { label: 'Schedule Configuration', to: routes.slots }
+  { label: 'Business Dashboard', to: routes.dashboardHome },
+  { label: 'Working Hours & Slots', to: routes.slots }
 ];
 
 const supportLinks = [
@@ -43,7 +43,7 @@ const Footer = ({ className = '' }) => (
           </span>
         </Link>
         <p className="max-w-xs text-xs leading-relaxed text-atelier-600 dark:text-atelier-400">
-          Refined appointment booking & scheduling designed for salons, barber ateliers, spas, and wellness clinics.
+          Simple online appointment booking & scheduling designed for salons, barbershops, spas, and service businesses.
         </p>
         <div className="flex items-center gap-2 pt-2">
           {socials.map((social) => {
@@ -66,13 +66,13 @@ const Footer = ({ className = '' }) => (
 
       <FooterColumn title="Platform" links={productLinks} />
       <FooterColumn title="For Owners" links={businessLinks} />
-      <FooterColumn title="Studio Support" links={supportLinks} />
+      <FooterColumn title="Help & Support" links={supportLinks} />
     </div>
 
     <div className="border-t border-atelier-200/80 dark:border-atelier-850">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-atelier-500 dark:text-atelier-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <span>© {new Date().getFullYear()} BookAI Studio. All rights reserved.</span>
-        <span>Crafted for frictionless appointment management</span>
+        <span>© {new Date().getFullYear()} BookAI. All rights reserved.</span>
+        <span>Simple online appointment booking for salons and service businesses</span>
       </div>
     </div>
   </footer>
@@ -82,7 +82,7 @@ const MiniFooter = ({ className = '' }) => (
   <footer className={cn('border-t border-atelier-200 px-6 py-3.5 dark:border-atelier-800/80', className)}>
     <div className="flex items-center justify-between gap-4 text-xs text-atelier-500 dark:text-atelier-400">
       <span>© {new Date().getFullYear()} BookAI</span>
-      <span className="font-mono text-[11px]">v2.0 · Atelier Edition</span>
+      <span className="font-mono text-[11px]">ZenBooking</span>
     </div>
   </footer>
 );
