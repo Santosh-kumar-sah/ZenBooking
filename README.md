@@ -20,8 +20,26 @@
 
 ---
 
+## About this project
+
+- **What it does:** ZenBooking is an AI-assisted appointment booking and scheduling backend (with a React frontend) for salons and service businesses. Business owners manage weekly hours, holidays, and appointments via a protected dashboard, while customers book slots online or through an AI chat assistant without creating an account.
+- **What I built:** Built solo end-to-end — the Express.js REST API, MongoDB/Mongoose schemas (`Owner`, `SlotConfig`, `Booking`, `Holiday`), JWT access/refresh authentication, slot availability engine, Groq function-calling booking assistant, Nodemailer/Twilio notifications, hourly `node-cron` reminder worker, and the React dashboard/booking UI.
+- **Hardest problem solved:** Preventing double-bookings under concurrent requests by pairing a MongoDB compound unique index (`ownerId + bookingDate + startTime`) with an atomic `findOneAndUpdate` (`$setOnInsert`, `upsert: true`) in `backend/services/bookingService.js`, and connecting Groq AI tool calls to live MongoDB slot availability so the assistant never books unavailable times.
+- **What I would improve next:** Add an automated Jest + Supertest API test suite (`npm test`), update the stale `backend/scripts/integrationTest.js` script, add Express rate limiting and refresh-token revocation, and remove the two empty legacy files in `backend/middlewares/`.
+
+---
+
+## 🤖 AI Tools Used
+
+- **Claude:** Used for backend/frontend code generation, debugging API/database logic, and brainstorming architecture.
+- **Antigravity:** Used for code refactoring, repository cleanup, generating project documentation, and updating this `README.md`.
+
+---
+
 ## 📖 Table of Contents
 
+- [About this project](#about-this-project)
+- [🤖 AI Tools Used](#-ai-tools-used)
 - [Overview](#-overview)
 - [✨ Key Features](#-key-features)
 - [📋 How It Works](#-how-it-works)
@@ -30,11 +48,12 @@
 - [🛠️ Tech Stack](#️-tech-stack)
 - [📁 Project Structure](#-project-structure)
 - [🔌 API Reference](#-api-reference)
+- [📬 Example Requests & Responses](#-example-requests--responses)
 - [⚙️ Getting Started & Installation](#️-getting-started--installation)
   - [Prerequisites](#prerequisites)
   - [Backend Setup](#backend-setup)
   - [Frontend Setup](#frontend-setup)
-- [🧪 Testing & Scripts](#-testing--scripts)
+- [🧪 Testing, Scripts & What Is Missing](#-testing-scripts--what-is-missing)
 - [🚀 Deployment Guide](#-deployment-guide)
 - [🔐 Security & Privacy](#-security--privacy)
 - [🗺️ Product Roadmap](#️-product-roadmap)
@@ -299,6 +318,102 @@ SalonBook/
 
 ---
 
+## 📬 Example Requests & Responses
+
+### 1. Book an Appointment (`POST /api/public/book`)
+
+**Request:**
+```bash
+curl -X POST http://localhost:8000/api/public/book \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+    "slotConfigId": "674f1c4a9a1b2c3d4e5f6790",
+    "bookingDate": "2026-12-15T00:00:00.000Z",
+    "startTime": "10:00",
+    "endTime": "10:30",
+    "customerName": "Aarav Sharma",
+    "customerEmail": "aarav@example.com"
+  }'
+```
+
+**Success Response (`201 Created`):**
+```json
+{
+  "success": true,
+  "data": {
+    "_id": "6750a9b19a1b2c3d4e5f6801",
+    "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+    "slotConfigId": "674f1c4a9a1b2c3d4e5f6790",
+    "customerName": "Aarav Sharma",
+    "customerEmail": "aarav@example.com",
+    "bookingDate": "2026-12-15T00:00:00.000Z",
+    "startTime": "10:00",
+    "endTime": "10:30",
+    "status": "confirmed",
+    "reminderSent": false,
+    "reminderMessage": "Your appointment at Zen Hair & Beauty on Dec 15 at 10:00 AM is confirmed. We look forward to seeing you!",
+    "businessName": "Zen Hair & Beauty"
+  }
+}
+```
+
+### 2. Bad Input / Validation Error (`422 Unprocessable Entity`)
+
+When required fields are missing or invalid (e.g., empty `customerName` or malformed `customerEmail`), `express-validator` in `backend/middleware/validate.js` rejects the request:
+
+**Request:**
+```bash
+curl -X POST http://localhost:8000/api/public/book \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+    "slotConfigId": "674f1c4a9a1b2c3d4e5f6790",
+    "bookingDate": "2026-12-15T00:00:00.000Z",
+    "startTime": "10:00",
+    "endTime": "10:30",
+    "customerName": "",
+    "customerEmail": "not-an-email"
+  }'
+```
+
+**Error Response (`422 Unprocessable Entity`):**
+```json
+{
+  "success": false,
+  "message": "Validation failed",
+  "data": [
+    {
+      "type": "field",
+      "value": "",
+      "msg": "Invalid value",
+      "path": "customerName",
+      "location": "body"
+    },
+    {
+      "type": "field",
+      "value": "not-an-email",
+      "msg": "Enter a valid email",
+      "path": "customerEmail",
+      "location": "body"
+    }
+  ]
+}
+```
+
+### 3. Duplicate Slot Conflict (`409 Conflict`)
+
+If a customer tries to book a slot that is already taken for that business, `backend/services/bookingService.js` returns:
+
+```json
+{
+  "success": false,
+  "message": "Slot already booked"
+}
+```
+
+---
+
 ## ⚙️ Getting Started & Installation
 
 ### Prerequisites
@@ -386,18 +501,21 @@ SalonBook/
 
 ---
 
-## 🧪 Testing & Scripts
+## 🧪 Testing, Scripts & What Is Missing
 
 ### Backend Scripts
 ```bash
 cd backend
 
-# Test email notifications
+# Smoke test for email/SMS notification service (runs in safe NOTIFY_TEST_MODE=1)
 node scripts/smokeNotifyTest.js
-
-# Test end-to-end AI booking flow
-node scripts/integrationTest.js
 ```
+
+### Honest Status: What Is Missing / Known Issues
+- **No Automated Unit/Integration Test Suite:** `backend/package.json` does not currently include a Jest, Vitest, or Supertest `npm test` suite for HTTP route assertions.
+- **Outdated Integration Script:** `backend/scripts/integrationTest.js` is currently out of date — it imports `parseChatMessage` from `../ai/chatbot.js`, which was refactored to `generateChatReply`.
+- **Environment Variable Naming Note:** `backend/.env.example` lists `CLIENT_URL`, whereas `backend/server.js` reads `FRONTEND_URLS` (comma-separated) for CORS configuration. Use `FRONTEND_URLS` in `backend/.env`.
+- **Unused Legacy Files:** `backend/middlewares/` contains two empty (`0 B`) legacy files (`auth.js`, `validate.js`); the active middleware lives in `backend/middleware/`.
 
 ### Frontend Scripts
 ```bash
