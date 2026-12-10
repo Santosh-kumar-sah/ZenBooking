@@ -709,9 +709,3 @@ node scripts/smokeNotifyTest.js   # Notification smoke test (runs with NOTIFY_TE
 - **Unused Legacy Files:** `backend/middlewares/` contains two empty (`0 B`) legacy files (`auth.js`, `validate.js`); the active middleware lives in `backend/middleware/`.
 
 ---
-
-## 👤 Author
-
-**Santosh Kumar Sah**
-- GitHub: [@SureshSirf](https://github.com/SureshSirf)
-- LinkedIn: [@santosh-kumar-sah-45a9b6328](https://www.linkedin.com/in/santosh-kumar-sah-45a9b6328/)
