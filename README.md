@@ -46,7 +46,7 @@
 - [📬 Example Requests & Responses](#-example-requests--responses)
 - [⚙️ How to Run Locally](#️-how-to-run-locally)
 - [🧪 Testing, Scripts & What Is Missing](#-testing-scripts--what-is-missing)
-- [👤 Author](#-author)
+
 
 ---
 
