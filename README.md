@@ -40,236 +40,47 @@
 
 - [About this project](#about-this-project)
 - [🤖 AI Tools Used](#-ai-tools-used)
-- [Overview](#-overview)
-- [✨ Key Features](#-key-features)
-- [📋 How It Works](#-how-it-works)
-- [🏗️ System Architecture](#️-system-architecture)
-- [📸 Application Showcase](#-application-showcase)
 - [🛠️ Tech Stack](#️-tech-stack)
-- [📁 Project Structure](#-project-structure)
+- [🗄️ Data Model & Project Structure](#️-data-model--project-structure)
 - [🔌 API Reference](#-api-reference)
 - [📬 Example Requests & Responses](#-example-requests--responses)
-- [⚙️ Getting Started & Installation](#️-getting-started--installation)
-  - [Prerequisites](#prerequisites)
-  - [Backend Setup](#backend-setup)
-  - [Frontend Setup](#frontend-setup)
+- [⚙️ How to Run Locally](#️-how-to-run-locally)
 - [🧪 Testing, Scripts & What Is Missing](#-testing-scripts--what-is-missing)
-- [🚀 Deployment Guide](#-deployment-guide)
-- [🔐 Security & Privacy](#-security--privacy)
-- [🗺️ Product Roadmap](#️-product-roadmap)
-- [🤝 Contributing](#-contributing)
-- [👤 Author & Connect](#-author--connect)
-
----
-
-## 🌟 Overview
-
-**ZenBooking** is a simple, smart appointment booking platform designed for salons, barbers, spas, and service businesses. It allows customers to book appointments online in seconds through a clean booking page or an AI chat assistant—**with no customer account or sign-up needed**.
-
-Business owners get full control of their working hours, holidays, and schedule from an intuitive dashboard with real-time updates and automated email notifications.
-
----
-
-## ✨ Key Features
-
-### 🤖 Friendly AI Booking Assistant
-- **Everyday Language**: Customers can simply type natural messages like *"Can I book a haircut this Friday at 3 PM?"* and the AI will understand the service, date, and time.
-- **Live Availability Checks**: Instantly checks open time slots to prevent scheduling conflicts.
-- **Direct Confirmation**: Confirms appointments directly inside the chat window.
-
-### 📅 Smart Schedule Management
-- **Custom Working Hours**: Set regular weekly working hours and choose slot lengths (such as 15, 30, 45, or 60 minutes).
-- **Holidays & Days Off**: Add planned vacations or days off to prevent bookings during closed hours.
-- **No Double-Bookings**: Automatically locks slots to protect against overlapping appointments.
-
-### 📊 Owner Dashboard & Insights
-- **Appointment Overview**: View, filter, reschedule, or cancel bookings in one place.
-- **Helpful Charts**: See peak hours, popular booking days, and weekly trends at a glance.
-- **Smart Insights**: Receive helpful suggestions on busy hours to help plan staff and resources.
-
-### ⚡ Easy Customer Experience
-- **Zero Registration Required**: Clients choose an available time, enter their name and contact info (phone/email), and confirm.
-- **Shareable Booking Link**: A clean link (`/:ownerId`) that can be shared in Instagram bios, WhatsApp messages, or Google profiles.
-- **Automated Confirmations**: Instant email confirmations and automatic reminders help reduce missed appointments.
-
-### 🎨 Clean, Mobile-Friendly Design
-- **Light & Dark Theme**: Toggle comfortably between light and dark modes with a single click.
-- **Mobile Friendly**: Designed to work smoothly on mobile phones, tablets, and desktop computers.
-
----
-
-## 📋 How It Works
-
-### For Business Owners:
-1. Register and sign in to your dashboard.
-2. Set your weekly working hours, slot durations, and holidays.
-3. Copy your unique public booking link and share it with your clients.
-4. Manage appointments and view booking insights in real time.
-
-### For Customers:
-1. Open the shared booking link (`/:ownerId`).
-2. Pick an open date and time slot, or message the AI assistant.
-3. Enter name, phone number, or email.
-4. Receive an immediate email confirmation with appointment details.
-
----
-
-## 🏗️ System Architecture
-
-```mermaid
-flowchart TD
-    subgraph Users["Users"]
-        Customer["Customer<br/>(No sign-up required)"]
-        Owner["Salon Owner<br/>(Signs in to dashboard)"]
-    end
-
-    subgraph Frontend["Frontend (React + Vite + Tailwind)"]
-        Landing["Landing Page"]
-        OwnerDash["Owner Dashboard & Settings"]
-        PublicBook["Customer Booking Page (/:ownerId)"]
-        AIChat["AI Chat Booking Assistant"]
-    end
-
-    subgraph Backend["Backend (Express.js & Node.js)"]
-        BookingEngine["Booking & Schedule Manager"]
-        AIEngine["AI Assistant Service"]
-        ReminderJob["Automated Reminder Service"]
-    end
-
-    subgraph Services["Database & Notifications"]
-        Database[("Secure Database<br/>MongoDB")]
-        AIModel["AI Language Model (Groq)"]
-        EmailService["Email Notifications (Nodemailer)"]
-    end
-
-    Customer --> PublicBook
-    Customer --> AIChat
-    Owner --> Landing
-    Owner --> OwnerDash
-
-    PublicBook --> BookingEngine
-    AIChat --> AIEngine
-    OwnerDash --> BookingEngine
-    OwnerDash --> AIEngine
-
-    AIEngine --> AIModel
-    BookingEngine --> Database
-    AIEngine --> Database
-    ReminderJob --> Database
-    ReminderJob --> EmailService
-    BookingEngine --> EmailService
-```
-
----
-
-## 📸 Application Showcase
-
-### 🏠 Landing Page
-A welcoming landing page presenting services, live features, and quick theme toggle.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/12b2d408-bb1f-42cb-b9da-8688c2714b73" alt="ZenBooking Landing Page" width="95%" />
-</p>
-
----
-
-### 📊 Owner Dashboard & Business Analytics
-Shows appointment totals, upcoming schedules, peak hours, and AI-generated business insights.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/5f06be36-22b7-4b41-a65e-9148d455c48a" alt="ZenBooking Analytics & Insights" width="95%" />
-</p>
-
----
-
-### 📋 Booking Management
-Review client reservations, update statuses, reschedule appointments, or cancel when needed.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/aa938538-7532-40e5-9be7-54493058915a" alt="Bookings Management" width="95%" />
-</p>
-
----
-
-### 📅 Public Customer Booking Flow
-A clean step-by-step screen where customers select a date, choose an open slot, and confirm.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/bdb02efa-e3dc-4c90-a2ae-cb377b262d78" alt="Public Booking Page" width="95%" />
-</p>
-
----
-
-### 💬 AI Booking Assistant (Desktop & Mobile)
-An interactive AI assistant that answers questions, finds open slots, and books appointments.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/d1c1da92-ccb3-4e56-b04a-5892f8810968" alt="Desktop AI Chat Widget" width="45%" />
-  &nbsp; &nbsp; &nbsp;
-  <img src="https://github.com/user-attachments/assets/366d038e-951a-4322-a472-bb8c4b156537" alt="Mobile Booking & AI View" width="45%" />
-</p>
+- [👤 Author](#-author)
 
 ---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-- **Framework**: [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Routing**: [React Router v6](https://reactrouter.com/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
-- **API Client**: [Axios](https://axios-http.com/)
-- **Icons & Animations**: [Lucide React](https://lucide.dev/), [Framer Motion](https://www.framer.com/motion/)
-- **Hosting**: [Vercel](https://vercel.com/)
-
-### Backend
-- **Runtime**: [Node.js](https://nodejs.org/) & [Express.js](https://expressjs.com/)
-- **Database**: [MongoDB](https://www.mongodb.com/) (Mongoose)
-- **Authentication**: JWT & secure password hashing (bcryptjs)
-- **AI Engine**: [Groq Cloud](https://groq.com/)
-- **Email Service**: [Nodemailer](https://nodemailer.com/)
-- **Scheduled Tasks**: [node-cron](https://github.com/node-cron/node-cron)
-- **Validation**: [express-validator](https://express-validator.github.io/)
-- **Hosting**: [Render](https://render.com/)
+- **Backend:** Node.js, Express.js, MongoDB (Mongoose), JWT (`jsonwebtoken`), `bcryptjs`, `express-validator`, Groq SDK, Nodemailer, `node-cron`, Winston
+- **Frontend:** React 18, Vite, Tailwind CSS, Zustand, Axios, React Router v6
+- **Hosting:** Render (API), Vercel (Frontend), MongoDB Atlas (Database)
 
 ---
 
-## 📁 Project Structure
+## 🗄️ Data Model & Project Structure
 
+### MongoDB Collections (`backend/models/`)
+- **`Owner` (`Owner.js`):** Business owner account (`name`, unique lowercase `email`, `passwordHash` hashed via `pre('save')`, `businessName`, `businessType`, `businessDescription`, `phone`, `timezone`, timestamps).
+- **`SlotConfig` (`SlotConfig.js`):** Weekly recurring working hours per owner (`ownerId` ref `Owner`, `dayOfWeek` enum, `startTime`, `endTime`, `durationMinutes`, `isActive`).
+- **`Booking` (`Booking.js`):** Customer appointments (`ownerId` ref `Owner`, `slotConfigId` ref `SlotConfig`, `customerName`, `customerPhone`, `customerEmail`, `bookingDate`, `startTime`, `endTime`, `status` enum `confirmed|cancelled|completed`, `reminderMessage`, `reminderSent`, `createdAt`). Enforces a compound unique index on `{ ownerId: 1, bookingDate: 1, startTime: 1 }` to prevent double-bookings.
+- **`Holiday` (`Holiday.js`):** Blocked dates per owner (`ownerId` ref `Owner`, `date`, `reason`).
+
+### Directory Layout
 ```text
 SalonBook/
 ├── backend/
-│   ├── ai/                      # AI assistant logic & prompts
-│   ├── config/                  # Database connection setup
-│   ├── controllers/             # Request handlers (auth, slots, bookings, AI)
-│   ├── jobs/                    # Automated reminder tasks
-│   ├── middleware/              # Auth & validation checks
-│   ├── models/                  # Database schemas (User, SlotConfig, Booking)
-│   ├── routes/                  # Express API routes
-│   ├── scripts/                 # Verification scripts
-│   ├── services/                # Notification & booking services
-│   ├── server.js                # Server entry point
-│   └── package.json
-│
-├── frontend/
-│   ├── src/
-│   │   ├── api/                 # API connection modules
-│   │   ├── components/          # Reusable UI components
-│   │   │   ├── booking/         # Calendar, slot pickers, cards
-│   │   │   ├── charts/          # Booking charts & trends
-│   │   │   ├── chat/            # AI chat assistant widget
-│   │   │   ├── layout/          # Dashboard & public layouts
-│   │   │   └── ui/              # Buttons, inputs, modals, badges
-│   │   ├── hooks/               # Custom React hooks
-│   │   ├── pages/               # Pages (Landing, Dashboard, Public Booking)
-│   │   ├── store/               # Zustand app state
-│   │   ├── App.jsx              # Main routes
-│   │   └── main.jsx             # React entry point
-│   ├── tailwind.config.js       # Tailwind configuration
-│   ├── vite.config.js           # Vite build settings
-│   └── package.json
-│
-└── README.md                    # Project documentation
+│   ├── ai/              # Groq client, system prompts, chat & insights helpers
+│   ├── config/          # MongoDB connection (db.js)
+│   ├── controllers/     # Route handlers (auth, slots, bookings, public, ai)
+│   ├── jobs/            # Hourly reminder cron job (reminderCron.js)
+│   ├── middleware/      # JWT verifyToken & express-validator validate wrapper
+│   ├── models/          # Mongoose schemas (Owner, SlotConfig, Booking, Holiday)
+│   ├── routes/          # Express routers
+│   ├── scripts/         # Smoke & integration scripts
+│   ├── services/        # Atomic bookingService, slotService, notifyService, logger
+│   └── server.js        # Express app entry point
+└── frontend/            # React + Vite client app
 ```
 
 ---
@@ -838,195 +649,69 @@ If a customer tries to book a slot that is already taken for that business, `bac
 
 ---
 
-## ⚙️ Getting Started & Installation
+## ⚙️ How to Run Locally
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (`18.x` or higher)
-- [npm](https://www.npmjs.com/)
-- A free [MongoDB](https://www.mongodb.com/) database (Atlas or local)
-- A [Groq API Key](https://console.groq.com/) for the AI assistant
-- An email account (such as Gmail with an App Password) for notifications
+- [Node.js](https://nodejs.org/) `18+` and `npm`
+- A [MongoDB](https://www.mongodb.com/) connection URI (Atlas or local)
 
----
+### 1. Backend Setup
+```bash
+cd backend
+npm install
+cp .env.example .env
+```
 
-### Backend Setup
+Edit `backend/.env`:
+```env
+PORT=8000
+MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/zenbooking
+JWT_SECRET=your_jwt_secret_key
+JWT_REFRESH_SECRET=your_refresh_secret_key
+GROQ_API_KEY=your_groq_api_key
+FRONTEND_URLS=http://localhost:5173,https://v-booking-nine.vercel.app
+NOTIFY_TEST_MODE=1
+EMAIL_RETRY_ATTEMPTS=3
+```
 
-1. **Go to the backend folder**:
-   ```bash
-   cd backend
-   ```
+> **Startup Notes:**
+> - `GROQ_API_KEY` must be non-empty on boot because `backend/ai/groqClient.js` initializes the Groq SDK when imported (a placeholder like `GROQ_API_KEY=dummy` works if only testing non-AI routes).
+> - Keep `NOTIFY_TEST_MODE=1` when running locally without SMTP credentials so booking endpoints succeed without email errors.
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+Start the backend server (`http://localhost:8000`):
+```bash
+npm run dev
+```
 
-3. **Configure environment variables**:
-   Create a `.env` file in `backend/`:
-   ```bash
-   cp .env.example .env
-   ```
-
-   Add your details:
-   ```env
-   PORT=8000
-   MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/zenbooking
-   JWT_SECRET=your_jwt_secret_key
-   JWT_REFRESH_SECRET=your_refresh_secret_key
-
-   EMAIL_HOST=smtp.gmail.com
-   EMAIL_PORT=587
-   EMAIL_USER=your_email@gmail.com
-   EMAIL_PASS=your_email_app_password
-
-   GROQ_API_KEY=your_groq_api_key
-   FRONTEND_URLS=http://localhost:5173,https://v-booking-nine.vercel.app
-
-   # Set to 1 locally to skip real SMTP email sends during testing
-   NOTIFY_TEST_MODE=1
-   EMAIL_RETRY_ATTEMPTS=3
-   ```
-
-   > **Important Startup Notes:**
-   > - `GROQ_API_KEY` must be non-empty on boot because `backend/ai/groqClient.js` initializes the Groq SDK when imported (you can set a placeholder like `GROQ_API_KEY=dummy` if only testing non-AI routes).
-   > - Keep `NOTIFY_TEST_MODE=1` when running locally without SMTP credentials so booking endpoints succeed without email errors.
-
-4. **Start the backend server**:
-   ```bash
-   npm run dev
-   ```
-   The backend API will run at `http://localhost:8000`.
-
----
-
-### Frontend Setup
-
-1. **Go to the frontend folder**:
-   ```bash
-   cd ../frontend
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Configure environment variables**:
-   Create a `.env` file in `frontend/`:
-   ```bash
-   cp .env.example .env
-   ```
-
-   Set the local backend API URL:
-   ```env
-   VITE_API_URL=http://localhost:8000/api
-   ```
-
-4. **Start the frontend app**:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173` in your browser.
+### 2. Frontend Setup (Optional)
+```bash
+cd frontend
+npm install
+cp .env.example .env
+# Set VITE_API_URL=http://localhost:8000/api in frontend/.env
+npm run dev
+```
 
 ---
 
 ## 🧪 Testing, Scripts & What Is Missing
 
-### Backend Scripts
+### Available Backend Script
 ```bash
 cd backend
-
-# Smoke test for email/SMS notification service (runs in safe NOTIFY_TEST_MODE=1)
-node scripts/smokeNotifyTest.js
+node scripts/smokeNotifyTest.js   # Notification smoke test (runs with NOTIFY_TEST_MODE=1)
 ```
 
-### Honest Status: What Is Missing / Known Issues
+### What Is Missing / Known Issues
 - **No Automated Unit/Integration Test Suite:** `backend/package.json` does not currently include a Jest, Vitest, or Supertest `npm test` suite for HTTP route assertions.
-- **Outdated Integration Script:** `backend/scripts/integrationTest.js` is currently out of date — it imports `parseChatMessage` from `../ai/chatbot.js`, which was refactored to `generateChatReply`.
+- **Outdated Integration Script:** `backend/scripts/integrationTest.js` is out of date — it imports `parseChatMessage` from `../ai/chatbot.js`, which was refactored to `generateChatReply`.
 - **Environment Variable Naming Note:** `backend/.env.example` lists `CLIENT_URL`, whereas `backend/server.js` reads `FRONTEND_URLS` (comma-separated) for CORS configuration. Use `FRONTEND_URLS` in `backend/.env`.
 - **Unused Legacy Files:** `backend/middlewares/` contains two empty (`0 B`) legacy files (`auth.js`, `validate.js`); the active middleware lives in `backend/middleware/`.
 
-### Frontend Scripts
-```bash
-cd frontend
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
 ---
 
-## 🚀 Deployment Guide
-
-### Deploy Backend to Render
-1. Push your code to GitHub.
-2. Create a new **Web Service** on [Render](https://render.com/).
-3. Connect your repository.
-4. Set Build Command: `cd backend && npm install`
-5. Set Start Command: `cd backend && npm start`
-6. Add the environment variables from your backend `.env` file.
-
-### Deploy Frontend to Vercel
-1. Import your GitHub repository into [Vercel](https://vercel.com/).
-2. Set Root Directory to `frontend`.
-3. Set Framework Preset to **Vite**.
-4. Add environment variable:
-   - `VITE_API_URL`: Your deployed backend URL (e.g. `https://vbooking.onrender.com/api`)
-5. Deploy.
-6. Make sure `FRONTEND_URLS` in your Render backend settings includes your Vercel URL.
-
----
-
-## 🔐 Security & Privacy
-
-- **Protected Accounts**: Secure password hashing and encrypted sessions keep owner accounts safe.
-- **Private Customer Information**: Customer names, phone numbers, and emails are kept strictly private and visible only to the business owner.
-- **Reliable Email Delivery**: Automatic retries ensure booking confirmations and reminders reach clients reliably.
-- **Accurate Form Validation**: Input checks prevent invalid booking dates, duplicate slots, or mistyped contact details.
-
----
-
-## 🗺️ Product Roadmap
-
-- [x] Easy online customer booking link (no customer sign-up needed)
-- [x] Flexible weekly working hours and slot durations
-- [x] AI chat assistant for booking through conversation
-- [x] Automated email confirmations and reminders
-- [x] Clean light and dark theme
-- [ ] Online payments (credit cards, UPI, digital wallets)
-- [ ] Multiple staff and service provider schedules
-- [ ] Google Calendar and Apple Calendar sync
-- [ ] WhatsApp notifications and reminders
-- [ ] Multi-language support
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to open an issue or submit a Pull Request.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/NewFeature`)
-3. Commit your Changes (`git commit -m 'feat: Add NewFeature'`)
-4. Push to the Branch (`git push origin feature/NewFeature`)
-5. Open a Pull Request
-
----
-
-## 👤 Author & Connect
+## 👤 Author
 
 **Santosh Kumar Sah**
-
-- **LinkedIn**: [@santosh-kumar-sah-45a9b6328](https://www.linkedin.com/in/santosh-kumar-sah-45a9b6328/)
-- **GitHub**: [@SureshSirf](https://github.com/SureshSirf)
-- **Live Project**: [v-booking-nine.vercel.app](https://v-booking-nine.vercel.app/)
-
-<div align="center">
-  <sub>Built with ❤️ for modern businesses and effortless appointments.</sub>
-</div>
+- GitHub: [@SureshSirf](https://github.com/SureshSirf)
+- LinkedIn: [@santosh-kumar-sah-45a9b6328](https://www.linkedin.com/in/santosh-kumar-sah-45a9b6328/)
