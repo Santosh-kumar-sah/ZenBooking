@@ -320,9 +320,360 @@ SalonBook/
 
 ## 📬 Example Requests & Responses
 
-### 1. Book an Appointment (`POST /api/public/book`)
+Below are example requests and responses for every endpoint in the API (assuming local server at `http://localhost:8000` and `<TOKEN>` from login/register).
 
-**Request:**
+### Health Check (`GET /`)
+```bash
+curl http://localhost:8000/
+```
+```json
+{
+  "success": true,
+  "message": "ZenBooking API is running",
+  "status": "operational",
+  "version": "1.0.0"
+}
+```
+
+---
+
+### Authentication (`/api/auth`)
+
+#### `POST /api/auth/register`
+```bash
+curl -X POST http://localhost:8000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Priya Verma",
+    "email": "priya@example.com",
+    "password": "password123",
+    "businessName": "Zen Hair & Beauty",
+    "businessType": "Salon"
+  }'
+```
+```json
+// 201 Created (also sets HttpOnly refreshToken cookie)
+{
+  "success": true,
+  "accessToken": "eyJhbGciOiJIUzI1NiIs..."
+}
+```
+
+#### `POST /api/auth/login`
+```bash
+curl -X POST http://localhost:8000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{ "email": "priya@example.com", "password": "password123" }'
+```
+```json
+// 200 OK (401 Unauthorized on wrong password)
+{
+  "success": true,
+  "accessToken": "eyJhbGciOiJIUzI1NiIs..."
+}
+```
+
+#### `POST /api/auth/refresh`
+```bash
+curl -X POST http://localhost:8000/api/auth/refresh -b "refreshToken=<COOKIE_VALUE>"
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": { "accessToken": "eyJhbGciOiJIUzI1NiIs..." }
+}
+```
+
+#### `GET /api/auth/me`
+```bash
+curl http://localhost:8000/api/auth/me -H "Authorization: Bearer <TOKEN>"
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": {
+    "_id": "674f1c2e9a1b2c3d4e5f6789",
+    "name": "Priya Verma",
+    "email": "priya@example.com",
+    "businessName": "Zen Hair & Beauty",
+    "businessType": "Salon",
+    "businessDescription": "Zen Hair & Beauty offers tailored hair and wellness services..."
+  }
+}
+```
+
+#### `PATCH /api/auth/me`
+```bash
+curl -X PATCH http://localhost:8000/api/auth/me \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{ "phone": "+91 9876543210", "timezone": "Asia/Kolkata" }'
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": {
+    "_id": "674f1c2e9a1b2c3d4e5f6789",
+    "name": "Priya Verma",
+    "email": "priya@example.com",
+    "businessName": "Zen Hair & Beauty",
+    "businessType": "Salon",
+    "phone": "+91 9876543210",
+    "timezone": "Asia/Kolkata"
+  }
+}
+```
+
+---
+
+### Slots & Holidays (`/api/slots`)
+
+#### `POST /api/slots`
+```bash
+curl -X POST http://localhost:8000/api/slots \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "dayOfWeek": "Monday",
+    "startTime": "09:00",
+    "endTime": "18:00",
+    "durationMinutes": 30,
+    "isActive": true
+  }'
+```
+```json
+// 201 Created (or 200 OK when updating existing day)
+{
+  "success": true,
+  "data": {
+    "_id": "674f1c4a9a1b2c3d4e5f6790",
+    "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+    "dayOfWeek": "Monday",
+    "startTime": "09:00",
+    "endTime": "18:00",
+    "durationMinutes": 30,
+    "isActive": true
+  }
+}
+```
+
+#### `GET /api/slots`
+```bash
+curl http://localhost:8000/api/slots -H "Authorization: Bearer <TOKEN>"
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "674f1c4a9a1b2c3d4e5f6790",
+      "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+      "dayOfWeek": "Monday",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "durationMinutes": 30,
+      "isActive": true
+    }
+  ]
+}
+```
+
+#### `POST /api/slots/holidays`
+```bash
+curl -X POST http://localhost:8000/api/slots/holidays \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{ "date": "2026-12-25", "reason": "Christmas Holiday" }'
+```
+```json
+// 201 Created
+{
+  "success": true,
+  "data": {
+    "_id": "674f1d009a1b2c3d4e5f6799",
+    "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+    "date": "2026-12-25T00:00:00.000Z",
+    "reason": "Christmas Holiday"
+  }
+}
+```
+
+#### `GET /api/slots/holidays`
+```bash
+curl http://localhost:8000/api/slots/holidays -H "Authorization: Bearer <TOKEN>"
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "674f1d009a1b2c3d4e5f6799",
+      "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+      "date": "2026-12-25T00:00:00.000Z",
+      "reason": "Christmas Holiday"
+    }
+  ]
+}
+```
+
+#### `DELETE /api/slots/holidays/:id`
+```bash
+curl -X DELETE http://localhost:8000/api/slots/holidays/674f1d009a1b2c3d4e5f6799 \
+  -H "Authorization: Bearer <TOKEN>"
+```
+```json
+// 200 OK (404 Not Found if ID does not exist)
+{
+  "success": true,
+  "data": {
+    "_id": "674f1d009a1b2c3d4e5f6799",
+    "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+    "date": "2026-12-25T00:00:00.000Z",
+    "reason": "Christmas Holiday"
+  }
+}
+```
+
+---
+
+### Owner Bookings (`/api/bookings`)
+
+#### `GET /api/bookings`
+```bash
+curl "http://localhost:8000/api/bookings?status=confirmed&page=1&limit=20" \
+  -H "Authorization: Bearer <TOKEN>"
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "6750a9b19a1b2c3d4e5f6801",
+      "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+      "slotConfigId": "674f1c4a9a1b2c3d4e5f6790",
+      "customerName": "Aarav Sharma",
+      "customerEmail": "aarav@example.com",
+      "bookingDate": "2026-12-15T00:00:00.000Z",
+      "startTime": "10:00",
+      "endTime": "10:30",
+      "status": "confirmed",
+      "reminderSent": false
+    }
+  ]
+}
+```
+
+#### `POST /api/bookings`
+```bash
+curl -X POST http://localhost:8000/api/bookings \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "slotConfigId": "674f1c4a9a1b2c3d4e5f6790",
+    "bookingDate": "2026-12-15T00:00:00.000Z",
+    "startTime": "11:00",
+    "endTime": "11:30",
+    "customerName": "Riya Patel",
+    "customerPhone": "+91 9811122233"
+  }'
+```
+```json
+// 201 Created (409 Conflict if slot already booked)
+{
+  "success": true,
+  "data": {
+    "_id": "6750aa129a1b2c3d4e5f6802",
+    "ownerId": "674f1c2e9a1b2c3d4e5f6789",
+    "slotConfigId": "674f1c4a9a1b2c3d4e5f6790",
+    "customerName": "Riya Patel",
+    "customerPhone": "+91 9811122233",
+    "bookingDate": "2026-12-15T00:00:00.000Z",
+    "startTime": "11:00",
+    "endTime": "11:30",
+    "status": "confirmed",
+    "reminderSent": false
+  }
+}
+```
+
+#### `PUT /api/bookings/:id`
+```bash
+curl -X PUT http://localhost:8000/api/bookings/6750aa129a1b2c3d4e5f6802 \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "bookingDate": "2026-12-16T00:00:00.000Z",
+    "startTime": "14:00",
+    "endTime": "14:30"
+  }'
+```
+```json
+// 200 OK (409 Conflict if target slot is taken)
+{
+  "success": true,
+  "data": {
+    "_id": "6750aa129a1b2c3d4e5f6802",
+    "bookingDate": "2026-12-16T00:00:00.000Z",
+    "startTime": "14:00",
+    "endTime": "14:30",
+    "status": "confirmed"
+  }
+}
+```
+
+#### `DELETE /api/bookings/:id`
+```bash
+curl -X DELETE http://localhost:8000/api/bookings/6750aa129a1b2c3d4e5f6802 \
+  -H "Authorization: Bearer <TOKEN>"
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": {
+    "_id": "6750aa129a1b2c3d4e5f6802",
+    "status": "cancelled"
+  }
+}
+```
+
+---
+
+### Public Customer Booking (`/api/public`)
+
+#### `GET /api/public/:ownerId`
+```bash
+curl http://localhost:8000/api/public/674f1c2e9a1b2c3d4e5f6789
+```
+```json
+// 200 OK (404 Not Found if business does not exist)
+{
+  "success": true,
+  "data": {
+    "owner": {
+      "_id": "674f1c2e9a1b2c3d4e5f6789",
+      "businessName": "Zen Hair & Beauty",
+      "businessType": "Salon"
+    },
+    "slots": [
+      {
+        "date": "2026-12-15T00:00:00.000Z",
+        "startTime": "09:00",
+        "endTime": "09:30",
+        "slotConfigId": "674f1c4a9a1b2c3d4e5f6790"
+      }
+    ]
+  }
+}
+```
+
+#### `POST /api/public/book`
 ```bash
 curl -X POST http://localhost:8000/api/public/book \
   -H "Content-Type: application/json" \
@@ -336,9 +687,8 @@ curl -X POST http://localhost:8000/api/public/book \
     "customerEmail": "aarav@example.com"
   }'
 ```
-
-**Success Response (`201 Created`):**
 ```json
+// 201 Created
 {
   "success": true,
   "data": {
@@ -358,11 +708,88 @@ curl -X POST http://localhost:8000/api/public/book \
 }
 ```
 
-### 2. Bad Input / Validation Error (`422 Unprocessable Entity`)
+---
 
+### AI Endpoints (`/api/ai`)
+
+#### `POST /api/ai/public/:ownerId/chat`
+```bash
+curl -X POST http://localhost:8000/api/ai/public/674f1c2e9a1b2c3d4e5f6789/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Book me at 10:00 on 2026-12-15. My name is Aarav Sharma, email aarav@example.com",
+    "conversationHistory": []
+  }'
+```
+```json
+// 200 OK (includes bookingCreated when Groq calls book_appointment)
+{
+  "success": true,
+  "data": {
+    "reply": "Your appointment is confirmed! ...",
+    "role": "customer",
+    "bookingCreated": {
+      "bookingId": "6750a9b19a1b2c3d4e5f6801",
+      "customerName": "Aarav Sharma",
+      "businessName": "Zen Hair & Beauty",
+      "bookingDate": "2026-12-15T00:00:00.000Z",
+      "startTime": "10:00",
+      "endTime": "10:30"
+    }
+  }
+}
+```
+
+#### `POST /api/ai/chat`
+```bash
+curl -X POST http://localhost:8000/api/ai/chat \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{ "message": "Write a short holiday closure announcement", "conversationHistory": [] }'
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": {
+    "reply": "We will be closed on Dec 25 for the holiday and look forward to welcoming you back on Dec 26!",
+    "role": "owner"
+  }
+}
+```
+
+#### `GET /api/ai/insights`
+```bash
+curl http://localhost:8000/api/ai/insights -H "Authorization: Bearer <TOKEN>"
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": "- Saturdays are your busiest day...\n- Peak bookings occur between 10:00 and 13:00..."
+}
+```
+
+#### `POST /api/ai/reminder/:bookingId`
+```bash
+curl -X POST http://localhost:8000/api/ai/reminder/6750a9b19a1b2c3d4e5f6801 \
+  -H "Authorization: Bearer <TOKEN>"
+```
+```json
+// 200 OK
+{
+  "success": true,
+  "data": "Hi Aarav Sharma, your appointment at Zen Hair & Beauty is coming up on Dec 15 at 10:00."
+}
+```
+
+---
+
+### Error Responses (Validation & Conflicts)
+
+#### Bad Input / Validation Error (`422 Unprocessable Entity`)
 When required fields are missing or invalid (e.g., empty `customerName` or malformed `customerEmail`), `express-validator` in `backend/middleware/validate.js` rejects the request:
 
-**Request:**
 ```bash
 curl -X POST http://localhost:8000/api/public/book \
   -H "Content-Type: application/json" \
@@ -376,8 +803,6 @@ curl -X POST http://localhost:8000/api/public/book \
     "customerEmail": "not-an-email"
   }'
 ```
-
-**Error Response (`422 Unprocessable Entity`):**
 ```json
 {
   "success": false,
@@ -401,8 +826,7 @@ curl -X POST http://localhost:8000/api/public/book \
 }
 ```
 
-### 3. Duplicate Slot Conflict (`409 Conflict`)
-
+#### Duplicate Slot Conflict (`409 Conflict`)
 If a customer tries to book a slot that is already taken for that business, `backend/services/bookingService.js` returns:
 
 ```json
@@ -458,9 +882,14 @@ If a customer tries to book a slot that is already taken for that business, `bac
    GROQ_API_KEY=your_groq_api_key
    FRONTEND_URLS=http://localhost:5173,https://v-booking-nine.vercel.app
 
-   NOTIFY_TEST_MODE=0
+   # Set to 1 locally to skip real SMTP email sends during testing
+   NOTIFY_TEST_MODE=1
    EMAIL_RETRY_ATTEMPTS=3
    ```
+
+   > **Important Startup Notes:**
+   > - `GROQ_API_KEY` must be non-empty on boot because `backend/ai/groqClient.js` initializes the Groq SDK when imported (you can set a placeholder like `GROQ_API_KEY=dummy` if only testing non-AI routes).
+   > - Keep `NOTIFY_TEST_MODE=1` when running locally without SMTP credentials so booking endpoints succeed without email errors.
 
 4. **Start the backend server**:
    ```bash
